@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toastbox Bakery - Mars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a0a2e 0%, #3d0f3f 25%, #5c1e3f 50%, #8b2635 75%, #c94c4c 100%);
+            color: #00ff88;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        header {
+            background: rgba(10, 5, 20, 0.8);
+            border-bottom: 3px solid #00ff88;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+            animation: float 3s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: #00ffff;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .alien-symbol {
+            font-size: 2rem;
+            display: inline-block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .locations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .location-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5);
+            border-color: #ff00ff;
+        }
+
+        .location-card h3 {
+            color: #ff00ff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .location-card p {
+            margin: 0.5rem 0;
+            line-height: 1.6;
+        }
+
+        .label {
+            color: #00ffff;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        .contact {
+            color: #ffff00;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            background: rgba(10, 5, 20, 0.9);
+            border-top: 3px solid #00ff88;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            color: #00ffff;
+        }
+
+        .alien-text {
+            font-size: 2rem;
+            margin: 1rem 0;
+            letter-spacing: 5px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .blink {
+            animation: pulse 2s infinite;
+        }
+
+        .menu-section {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .menu-section h2 {
+            color: #ff00ff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 0 0 15px #ff00ff;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #00ff88;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <div class="alien-symbol">👽 🛸 👾</div>
+        <h1>TOASTBOX BAKERY</h1>
+        <p class="subtitle">🪐 Serving the Red Planet Since 2157 🪐</p>
+        <div class="alien-text">◬◭◮◮◯◯◭◬</div>
+    </header>
+
+    <div class="container">
+        <div class="menu-section">
+            <h2>★ GALACTIC SPECIALTIES ★</h2>
+            <div class="menu-items">
+                <div class="menu-item">🌙 Moon Croissants</div>
+                <div class="menu-item">☄️ Meteor Muffins</div>
+                <div class="menu-item">🌟 Stardust Sourdough</div>
+                <div class="menu-item">🪐 Saturn Ring Donuts</div>
+                <div class="menu-item">🚀 Rocket Fuel Espresso</div>
+                <div class="menu-item">👽 Alien Green Matcha</div>
+            </div>
+        </div>
+
+        <h2 style="color: #ff00ff; text-align: center; font-size: 2.5rem; margin: 2rem 0; text-shadow: 0 0 20px #ff00ff;">
+            <span class="blink">⟡</span> OUR LOCATIONS <span class="blink">⟡</span>
+        </h2>
+
+        <div class="locations">
+            <div class="location-card">
+                <h3>🛸 Olympus Mons Outpost</h3>
+                <p><span class="label">Address:</span><br>
+                Crater Ridge Level 7<br>
+                Olympus Mons Summit District<br>
+                Zone: OM-447-ALPHA<br>
+                Mars 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨◬◬⟩-∆∆7-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 0600-2200 Mars Standard Time</p>
+            </div>
+
+            <div class="location-card">
+                <h3>🌋 Valles Marineris Valley</h3>
+                <p><span class="label">Address:</span><br>
+                Canyon Floor Commerce Plaza<br>
+                East Rim Sector 12-B<br>
+                Zone: VM-892-OMEGA<br>
+                Mars 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨◭◭⟩-∇∇3-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 0700-2100 Mars Standard Time</p>
+            </div>
+
+            <div class="location-card">
+                <h3>❄️ Polar Ice Cap Station</h3>
+                <p><span class="label">Address:</span><br>
+                North Polar Dome Complex<br>
+                Ice Shelf Habitat Ring 5<br>
+                Zone: NP-001-BETA<br>
+                Mars 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨◮◮⟩-Ω∇9-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 24/7 (Perpetual Darkness Season)</p>
+            </div>
+
+            <div class="location-card">
+                <h3>🏜️ Elysium Planitia Hub</h3>
+                <p><span class="label">Address:</span><br>
+                Red Dunes Shopping Crater<br>
+                Central Landing Zone 88<br>
+                Zone: EP-555-GAMMA<br>
+                Mars 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨◯◯⟩-∆Ω5-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 0600-2300 Mars Standard Time</p>
+            </div>
+
+            <div class="location-card">
+                <h3>🌑 Phobos Moon Base</h3>
+                <p><span class="label">Address:</span><br>
+                Stickney Crater Food Court<br>
+                Low Gravity Level 3<br>
+                Zone: PHO-777-ZETA<br>
+                Phobos Moon (Mars Orbit) 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨⟐⟐⟩-∇∆1-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 0800-2000 Mars Standard Time</p>
+            </div>
+
+            <div class="location-card">
+                <h3>🪨 Gale Crater Downtown</h3>
+                <p><span class="label">Address:</span><br>
+                Mount Sharp View Boulevard<br>
+                Historic Curiosity District<br>
+                Zone: GC-213-DELTA<br>
+                Mars 🔴</p>
+                <p><span class="label">Telecom:</span><br>
+                <span class="contact">⟨◬∇⟩-∆∆6-⟐⟐⟐⟐</span></p>
+                <p><span class="label">Hours:</span> 0700-2200 Mars Standard Time</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+            👾 FRESH BAKED DAILY WITH MARTIAN SPRING WATER 👾
+        </p>
+        <p class="alien-text" style="font-size: 1.5rem;">◬◮◯ ∆∇⟐ ◭◬◯</p>
+        <p style="margin-top: 1rem; color: #00ff88;">
+            Proudly serving Martians, Earthlings, and all interplanetary travelers!
+        </p>
+    </footer>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
